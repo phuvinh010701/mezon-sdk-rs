@@ -1,8 +1,8 @@
 //! `ApiRequestEvent` indices. The index is the 0-based position in the upstream `ApiNameEnum`
-//! and is a server contract (append-only upstream). Source: `docs/parity/api_name_index.txt`,
+//! and is a server contract (append-only upstream). Source: `api_name_index.txt` beside this file,
 //! generated from the TypeScript SDK on 2026-12-18; regenerate when upstream appends entries.
 
-const TABLE: &str = include_str!("../../../../docs/parity/api_name_index.txt");
+const TABLE: &str = include_str!("api_name_index.txt");
 
 /// Look up the wire index for an RPC name (e.g. `"UpdateChannelMessage"` → 181).
 pub(crate) fn index_of(name: &str) -> Option<i32> {

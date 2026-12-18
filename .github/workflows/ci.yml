@@ -20,6 +20,8 @@ jobs:
       - uses: taiki-e/install-action@v2
         with: { tool: "just,cargo-nextest,cargo-deny,typos-cli" }
       - run: just ci
+      # Builds each crate from its packaged tarball, as crates.io users will get it.
+      - run: cargo package --workspace --locked
 
   msrv:
     runs-on: ubuntu-latest

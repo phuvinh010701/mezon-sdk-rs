@@ -53,7 +53,7 @@ ZK proof fetched with `id_token`, nonce from MMN JSON-RPC (`latest|pending`), si
 
 ## Addendum (M2, from the reference SDKs; see `docs/research/socket.md` for sources)
 
-- **RPC transport.** Every `/mezon.api.Mezon/*` call is sent over the socket as `ApiRequestEvent { api_index, api_name, body }` (Envelope field 92); the 233-entry index table is `docs/parity/api_name_index.txt`. Responses are raw frames, not envelopes.
+- **RPC transport.** Every `/mezon.api.Mezon/*` call is sent over the socket as `ApiRequestEvent { api_index, api_name, body }` (Envelope field 92); the 233-entry index table is `crates/mezon-sdk/src/socket/api_name_index.txt`. Responses are raw frames, not envelopes.
 - **Raw response frame (WebSocket).** `0xFF | cid u16 BE | code u32 BE | payload` (7-byte header). `code` high 16 bits = response code (0 = success), low 16 bits = `0xFF` on the final chunk. Chunks with the same cid are concatenated (cap 16 MiB, 30 s sweep).
 - **Abridged TCP+TLS** (`TransportKind::Tcp`, endpoint `tcp_url`): handshake `0xEF | len/4 | zero-padded JWT` (`0x7F` + u24 LE when len/4 ≥ 0x7F). Inbound lead bytes: `0x00` pong (3 bytes), `0xFF` raw chunk with an 11-byte header (cid u16, code u32, len u32), `0x01..=0x7E` short envelope (len = b0·4), `0x7F` extended envelope (u24 LE · 4, max 1 MiB), `0x82` WebSocket-framed event. Outbound envelopes are encoded with the **cid last**, zero-padded to 4 bytes; padding on inbound payloads is stripped by trying 0–3 trailing zeros.
 - **Session fields used:** `token`, `refresh_token`, `id_token` (MMN/ZK), `ws_url`, `tcp_url`, `api_url`, `user_id`.

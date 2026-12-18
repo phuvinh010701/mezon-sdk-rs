@@ -1,0 +1,5 @@
+# Dev/CI toolchain. The published MSRV is workspace.package.rust-version.
+[toolchain]
+channel = "1.100.1"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]
+profile = "minimal"

@@ -1,0 +1,18 @@
+[files]
+extend-exclude = ["crates/mezon-protocol/proto/**", "Cargo.lock"]
+[default]
+# base58 keys/addresses/signatures (MMN test vectors) are not words
+extend-ignore-re = ["[1-9A-HJ-NP-Za-km-z]{32,}"]
+[default.extend-words]
+# Mezon domain words
+mezon = "mezon"
+clan = "clan"
+# Groth16 zk-SNARK (MMN ZK proofs)
+groth = "groth"
+# Upstream wire identifiers that are misspelled in the protocol (must match the server)
+editted = "editted"
+Loged = "Loged"
+Regist = "Regist"
+notifi = "notifi"
+# Truncated test payload
+hel = "hel"

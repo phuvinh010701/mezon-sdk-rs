@@ -1,0 +1,23 @@
+[package]
+name = "mezon-protocol"
+version.workspace = true
+description = "Protobuf wire types for the Mezon realtime and REST protocol (generated at build time)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+
+[dependencies]
+prost.workspace = true
+bytes.workspace = true
+
+[build-dependencies]
+prost-build.workspace = true
+protox.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,53 @@
+[package]
+name = "mezon-sdk-fuzz"
+version = "0.0.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4.13"
+mezon-sdk = { path = "../crates/mezon-sdk", features = ["__fuzz"] }
+mezon-protocol = { path = "../crates/mezon-protocol" }
+prost = "0.14.6"
+serde_json = "1"
+
+[workspace]
+
+[[bin]]
+name = "tcp_decoder"
+path = "fuzz_targets/tcp_decoder.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "sse_parser"
+path = "fuzz_targets/sse_parser.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "content_json"
+path = "fuzz_targets/content_json.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "meet_token"
+path = "fuzz_targets/meet_token.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "envelope_decode"
+path = "fuzz_targets/envelope_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "jwt_claims"
+path = "fuzz_targets/jwt_claims.rs"
+test = false
+doc = false

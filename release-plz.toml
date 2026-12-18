@@ -1,0 +1,12 @@
+# https://release-plz.dev/docs/config
+[workspace]
+# Publish only when a release PR is merged, never from an ordinary merge.
+release_always = false
+# One changelog for the workspace, written through mezon-sdk below.
+changelog_update = false
+
+[[package]]
+name = "mezon-sdk"
+changelog_update = true
+changelog_path = "./CHANGELOG.md"
+changelog_include = ["mezon-protocol", "mezon-mmn"]

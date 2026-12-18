@@ -1,0 +1,29 @@
+# cargo-deny >= 0.19 schema. Regenerate a commented template with `cargo deny init` when upgrading.
+[graph]
+all-features = true
+
+[advisories]
+yanked = "deny"
+ignore = []   # every ignore needs a comment with RUSTSEC id + reason + expiry date
+
+[licenses]
+confidence-threshold = 0.9
+allow = [
+  "Apache-2.0", "Apache-2.0 WITH LLVM-exception", "MIT", "BSD-2-Clause", "BSD-3-Clause",
+  "ISC", "Unicode-3.0", "Zlib", "CC0-1.0", "MPL-2.0", "CDLA-Permissive-2.0",
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "deny"
+deny = [
+  { crate = "openssl", reason = "rustls only; keeps builds portable (ADR-0004)" },
+  { crate = "openssl-sys", reason = "rustls only" },
+  { crate = "native-tls", reason = "rustls only" },
+  { crate = "yawc", reason = "AGPL-3.0 licence" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]

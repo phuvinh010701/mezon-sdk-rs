@@ -1,0 +1,6 @@
+# Tests may unwrap/expect/panic; library code may not (see [workspace.lints.clippy]).
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-print-in-tests = true
+

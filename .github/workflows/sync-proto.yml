@@ -1,0 +1,17 @@
+name: sync-proto
+on:
+  schedule: [{ cron: "0 2 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: write, pull-requests: write }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: scripts/sync-proto.sh main
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/sync-proto
+          title: "chore(protocol): sync mezon-protocol"
+          commit-message: "chore(protocol): sync mezon-protocol"
+          body: "Automated. CI must pass; review the generated-API impact and docs/03-protocol.md."

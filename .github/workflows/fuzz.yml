@@ -1,0 +1,16 @@
+name: fuzz
+on:
+  schedule: [{ cron: "0 3 * * 1" }]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  fuzz:
+    if: ${{ hashFiles('fuzz/Cargo.toml') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: dtolnay/rust-toolchain@nightly
+      - uses: taiki-e/install-action@v2
+        with: { tool: cargo-fuzz }
+      - run: |
+          for t in $(cargo fuzz list); do cargo fuzz run "$t" -- -max_total_time=120; done

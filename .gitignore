@@ -1,0 +1,13 @@
+/target
+**/*.rs.bk
+.env
+.env.*
+!.env.example
+/mezon-cache
+.omc/
+.claude/settings.local.json
+coverage/
+lcov.info
+*.profraw
+fuzz/target
+fuzz/corpus

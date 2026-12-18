@@ -1,0 +1,58 @@
+[package]
+name = "mezon-sdk"
+version.workspace = true
+description = "Async Rust SDK for building bots and apps on the Mezon platform (work in progress)."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "../../README.md"
+
+[dependencies]
+mezon-protocol.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["rt", "macros", "time", "sync", "net"] }
+tokio-util.workspace = true
+reqwest.workspace = true
+getrandom.workspace = true
+prost.workspace = true
+bytes.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+secrecy.workspace = true
+tracing.workspace = true
+url.workspace = true
+arc-swap.workspace = true
+futures-util.workspace = true
+tokio-tungstenite.workspace = true
+backon.workspace = true
+tokio-rustls.workspace = true
+rustls-platform-verifier.workspace = true
+mezon-mmn = { workspace = true, optional = true }
+rusqlite = { workspace = true, optional = true }
+
+[features]
+default = []
+# `Client::send_token` (MMN ledger transfers with ZK proofs).
+token = ["dep:mezon-mmn"]
+# `mezon_sdk::store::SqliteMessageStore`: persist observed messages to a SQLite file you choose (bundled SQLite).
+sqlite-cache = ["dep:rusqlite"]
+# Internal: exposes parser entry points to the cargo-fuzz targets in /fuzz. Not part of the public API.
+__fuzz = []
+
+[dev-dependencies]
+wiremock.workspace = true
+base64.workspace = true
+serde_json.workspace = true
+prost.workspace = true
+futures-util.workspace = true
+tokio-tungstenite.workspace = true
+proptest.workspace = true
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "time", "test-util", "signal"] }
+
+[lints]
+workspace = true

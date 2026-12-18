@@ -1,0 +1,16 @@
+[profile.default]
+fail-fast = false
+slow-timeout = { period = "30s", terminate-after = 4 }
+
+# The live suite runs many network steps in one test; each step has its own 30 s deadline.
+[[profile.default.overrides]]
+filter = "binary(e2e_full)"
+slow-timeout = { period = "60s", terminate-after = 20 }
+
+[profile.ci]
+fail-fast = false
+retries = 0          # no retries: flaky tests must be fixed, not hidden
+failure-output = "immediate-final"
+status-level = "skip"
+[profile.ci.junit]
+path = "junit.xml"

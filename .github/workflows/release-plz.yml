@@ -16,7 +16,7 @@ jobs:
     permissions: { contents: write }
     concurrency: { group: promote-main, cancel-in-progress: false }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
           # Optional: a deploy key, needed only if a ruleset on main requires pull requests (it can be
@@ -40,7 +40,7 @@ jobs:
     permissions: { contents: write, pull-requests: read, id-token: write }
     concurrency: { group: release-main, cancel-in-progress: false }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { ref: main, fetch-depth: 0, persist-credentials: false }
       - uses: dtolnay/rust-toolchain@stable
       - uses: release-plz/action@v0.5
@@ -54,7 +54,7 @@ jobs:
     permissions: { contents: write, pull-requests: write }
     concurrency: { group: "release-plz-${{ github.ref }}", cancel-in-progress: false }
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with: { fetch-depth: 0, persist-credentials: false }
       - uses: dtolnay/rust-toolchain@stable
       - uses: release-plz/action@v0.5

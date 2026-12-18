@@ -8,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { ref: dev }
       - run: scripts/sync-proto.sh main
       - uses: peter-evans/create-pull-request@v7
         with:
           branch: chore/sync-proto
+          base: dev
           title: "chore(protocol): sync mezon-protocol"
           commit-message: "chore(protocol): sync mezon-protocol"
           body: "Automated. CI must pass; review the generated-API impact and docs/03-protocol.md."

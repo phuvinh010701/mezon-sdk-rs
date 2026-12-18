@@ -1,24 +1,47 @@
-# Merge to main -> CI -> release-plz opens (or updates) a release PR; merging that PR publishes to
-# crates.io. Publishing uses crates.io Trusted Publishing (no stored token), see ADR-0014 and
-# docs/releasing.md. The very first version of each crate has to be published by hand.
+# Work lands on dev. When CI passes there, main is fast-forwarded to the same commit, and any crate
+# version on main that is not on crates.io yet is published (crates.io Trusted Publishing).
+# release-plz proposes version bumps as a PR into dev. See docs/releasing.md.
 name: release-plz
 on:
-  push: { branches: [main] }
+  push: { branches: [dev] }
 permissions: { contents: read }
 
 jobs:
   ci:
     uses: ./.github/workflows/ci.yml
 
-  release:
+  promote:
     needs: ci
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    concurrency: { group: promote-main, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+          # A deploy key may bypass the branch ruleset and may push changes to workflow files;
+          # without the secret the job falls back to GITHUB_TOKEN, which can do neither.
+          ssh-key: ${{ secrets.MAIN_DEPLOY_KEY }}
+      - name: Fast-forward main
+        run: |
+          git fetch origin main
+          if git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "main already contains $GITHUB_SHA"
+          else
+            # No --force: git refuses anything that is not a fast-forward.
+            git push origin "$GITHUB_SHA:refs/heads/main"
+          fi
+
+  release:
+    needs: promote
     if: ${{ github.repository_owner == 'phuvinh010701' }}
     runs-on: ubuntu-latest
     environment: release
     permissions: { contents: write, pull-requests: read, id-token: write }
+    concurrency: { group: release-main, cancel-in-progress: false }
     steps:
       - uses: actions/checkout@v5
-        with: { fetch-depth: 0, persist-credentials: false }
+        with: { ref: main, fetch-depth: 0, persist-credentials: false }
       - uses: dtolnay/rust-toolchain@stable
       - uses: release-plz/action@v0.5
         with: { command: release }

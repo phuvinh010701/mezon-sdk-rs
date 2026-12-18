@@ -1,5 +1,5 @@
 name: ci
-# Pushes to main run this through release-plz.yml, which releases only after it passes.
+# Pushes to dev run this through release-plz.yml, which moves main only after it passes.
 on:
   pull_request:
   workflow_call:

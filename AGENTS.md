@@ -51,6 +51,7 @@ Toolchain pinned in `rust-toolchain.toml` (rustup is keg-only on this Mac: `expo
 - Async: tokio only. Every spawned task is owned by a `TaskTracker` and stops on a `CancellationToken`; channels are
   bounded; never hold a lock across `.await`; no detached `tokio::spawn` (ADR-0007/0008).
 - Tracing: `tracing` macros with structured fields; spans per connection/request; never install a subscriber in the library.
+- Branches: work on `dev`; CI fast-forwards `main` (docs/releasing.md). Never commit to `main`.
 - Commits: Conventional Commits (`feat(socket): …`), consumed by release-plz.
 - Docs language: English. Keep ADRs short; supersede instead of editing history.
 

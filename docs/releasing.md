@@ -11,12 +11,12 @@
 1. crates.io, for **each** of `mezon-protocol`, `mezon-mmn`, `mezon-sdk`: Settings → Trusted Publishing →
    GitHub, this repository, workflow `release-plz.yml`, environment `release`.
 2. GitHub → Settings → Actions → General: allow "GitHub Actions to create and approve pull requests".
-3. A deploy key for moving `main`:
+3. Only if the ruleset on `main` requires pull requests, a deploy key for moving `main`:
    `ssh-keygen -t ed25519 -N '' -C mezon-sdk-rs-promote -f promote_key`, add `promote_key.pub` under
    Settings → Deploy keys with write access, add the content of `promote_key` as the Actions secret
    `MAIN_DEPLOY_KEY`, then delete both files.
-4. Ruleset for `main`: target branch `main`; keep "restrict deletions" and "block force pushes"; if pull
-   requests are required, add **Deploy keys** to the bypass list. Never merge into `main` with the GitHub
+4. Ruleset for `main`: target branch `main`; keep "restrict deletions" and "block force pushes"; leave "require a pull
+   request" off, or add **Deploy keys** to the bypass list (step 3). Never merge into `main` with the GitHub
    button: squash, rebase and merge commits all make `main` diverge from `dev`.
 
 ## Notes
